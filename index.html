@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="id"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#111114"><title>The Quiz Room</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
+<script src="script.js" defer></script>
+</head><body>
+<div class="grain"></div>
+<header><a class="logo" href="#"><b>Q.</b> THE QUIZ ROOM</a><button id="sound" class="sound">♫ <span>SUARA AKTIF</span></button></header>
+<main>
+<section id="landing" class="screen active landing">
+ <div class="hero"><p class="eyebrow">A TEST OF KNOWLEDGE & INSTINCT</p><h1>HOW MUCH<br>DO YOU <em>KNOW?</em></h1>
+ <p class="intro">Sepuluh pertanyaan. Waktu terus berjalan. Buktikan ketepatan dan kecepatan berpikirmu.</p>
+ <button id="access" class="light">AKSES QUIZ <b>↗</b></button><small>AN EXPERIENCE IN KNOWLEDGE · EST. 2026</small></div>
+ <div class="art-wrap"><div class="art"><div class="art-head">THE PURSUIT OF KNOWLEDGE <span>NO. 001</span></div><div class="painting"><div class="sun"></div><div class="pillar p1"></div><div class="pillar p2"></div><div class="steps"></div><div class="head"></div><div class="body"></div></div><div class="art-foot">FIG. I <span>THE THINKER / STUDY OF REASON</span></div></div><aside>CURIOSITY IS THE BEGINNING OF WISDOM</aside></div>
+ <div class="landing-foot"><span>01 — ENTER THE ROOM</span><span>INDONESIA · ONLINE</span></div>
+</section>
+<section id="access-page" class="screen">
+ <div class="index">01 <span>/ ACCESS</span></div><div class="access-grid">
+  <div><p class="eyebrow">WELCOME TO THE QUIZ ROOM</p><h2>Masuk ke<br><em>ruang tantangan.</em></h2><p class="muted">Pindai QR code untuk membuka halaman ini dari perangkat lain, atau lanjutkan langsung dari perangkat yang digunakan.</p>
+   <div class="qr-card"><div id="qr" class="qr"><span>QR</span></div><div><b>SCAN TO ACCESS</b><p id="qr-note">QR code aktif setelah website dipublikasikan.</p><button id="copy" class="link">SALIN LINK WEBSITE ↗</button></div></div>
+  </div>
+  <div class="name-card"><p class="eyebrow">PLAYER IDENTIFICATION</p><label for="name">ISI NAMA PESERTA</label><input id="name" maxlength="28" placeholder="Nama lengkap..."><p id="error" class="error"></p><button id="continue" class="light wide">SELANJUTNYA <b>→</b></button><small>Nama akan ditampilkan pada hasil dan ranking di perangkat ini.</small></div>
+ </div>
+</section>
+<section id="rules" class="screen">
+ <div class="index">02 <span>/ BRIEFING</span></div><div class="rules-title"><p class="eyebrow">BEFORE THE CHALLENGE</p><h2>Know the<br><em>rules.</em></h2><p class="muted">Baca ketentuan sebelum memulai. Fokus dan gunakan waktu sebaik mungkin.</p></div>
+ <div class="rules-grid">
+  <article><i>01</i><b>10 PERTANYAAN</b><p>Sepuluh soal pilihan ganda dengan empat pilihan: A, B, C, dan D.</p></article>
+  <article><i>02</i><b>10 DETIK / SOAL</b><p>Lima detik terakhir disertai bunyi peringatan yang semakin cepat dan timer berdenyut.</p></article>
+  <article><i>03</i><b>NILAI & POIN</b><p>Jawaban benar mendapat nilai. Jawaban cepat memberi poin tambahan.</p></article>
+  <article><i>04</i><b>TANPA JEDA</b><p>Jika waktu habis, sistem otomatis lanjut ke soal berikutnya.</p></article>
+ </div>
+ <div class="rules-foot"><p>Pastikan suara perangkat aktif untuk mendengar efek audio.</p><button id="start" class="light">START THE QUIZ <b>→</b></button></div>
+</section>
+<section id="quiz" class="screen quiz">
+ <div class="quiz-meta"><span>THE QUIZ ROOM / LIVE SESSION</span><span id="player">PLAYER</span></div>
+ <div class="progress-line"><span id="count">QUESTION 01 / 10</span><div><i id="progress"></i></div><span id="points">0 PTS</span></div>
+ <div class="stage"><div class="qtop"><span id="category">GENERAL KNOWLEDGE</span><span>Q <b id="qnum">01</b></span></div><h2 id="question">Question goes here.</h2><div id="answers" class="answers"></div>
+ <div class="quiz-foot"><div class="timer"><span>TIME REMAINING</span><b id="time">10</b><small>SECONDS</small></div><p id="feedback">PILIH SATU JAWABAN</p></div></div>
+ <div class="dots" id="dots">◉ ○ ○ ○ ○ ○ ○ ○ ○ ○</div>
+</section>
+<section id="result" class="screen">
+ <div class="index">03 <span>/ YOUR RESULT</span></div><div class="result-title"><p class="eyebrow">SESSION COMPLETED</p><h2>The result<br>is <em>yours.</em></h2></div>
+ <div class="result-main"><div><small>PARTICIPANT</small><h3 id="result-name">PLAYER</h3><p id="grade">A STRONG PERFORMANCE</p></div><div class="score"><b id="score">00</b><span>/ 100</span><small>FINAL SCORE</small></div></div>
+ <div class="stats"><div><small>BENAR</small><b id="correct">0</b></div><div><small>SALAH / KOSONG</small><b id="wrong">0</b></div><div><small>TOTAL POIN</small><b id="total-points">0</b></div><div><small>WAKTU</small><b id="duration">0s</b></div></div>
+ <div class="actions"><button id="ranking" class="light">LIHAT RANKING ↗</button><button id="review-toggle" class="outline">LIHAT RINCIAN JAWABAN</button><button id="back" class="link">KEMBALI KE AWAL</button></div>
+ <div id="review" class="review hidden"><h3>ANSWER BREAKDOWN</h3><div id="review-list"></div></div>
+</section>
+<section id="ranking-page" class="screen">
+ <div class="index">04 <span>/ LEADERBOARD</span></div><div class="ranking-title"><p class="eyebrow">THE HALL OF KNOWLEDGE</p><h2>THE <em>RANKING.</em></h2><p class="muted">Urutan peserta berdasarkan nilai tertinggi, lalu total poin.</p></div>
+ <div class="table"><div class="table-head"><span>RANK</span><span>NAMA PESERTA</span><span>BENAR</span><span>NILAI</span></div><div id="ranking-list"></div></div>
+ <p class="note">Ranking tersimpan di browser/perangkat ini. Untuk ranking bersama lintas perangkat diperlukan database online.</p>
+ <div class="actions"><button id="ranking-home" class="light">KEMBALI KE BERANDA</button><button id="again" class="outline">IKUTI LAGI</button></div>
+</section>
+</main><footer><span>THE QUIZ ROOM</span><span>KNOWLEDGE IS EARNED.</span><span>© 2026</span></footer>
+</body></html>
